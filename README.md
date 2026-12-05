@@ -1,10 +1,17 @@
-# hermit
+# Hermit
+
+A NUSEE LABS project.
+
+## Documentation
+
+- [Hermit 技术架构白皮书 (v0.2)](Documents/WHITEPAPER.md)
 
 ## License
 
-Code is licensed under Apache License 2.0 (see LICENSE). Documentation in Documents/ is licensed under CC BY 4.0 (see LICENSE-docs).
+Copyright 2026 SeeChen.
 
-Copyright 2026 SeeChen and NuseeLabs
+Code is licensed under the Apache License 2.0 (see `LICENSE`).
+Documentation in `Documents/` is licensed under CC BY 4.0 (see `LICENSE-docs`).
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
