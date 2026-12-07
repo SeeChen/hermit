@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-labelledby="t d">
+  <title id="t">图 4 受控研究流程</title>
+  <desc id="d">受控研究分四步：睡眠巩固从待解问题、缺少解释的结果和知识缺口中提出候选课题；人确认或修订课题，并设定期限与费用预算；研究会话只在获准范围内拆分子任务并探索；到期提交结论、证据、假设和未决问题。之后有两条路径：标为 unverified 进入海马体，供后续召回，经再次核验、用户确认或多次复用后更新信任状态；或进入人工评审队列直接裁定。批准开展研究不等于批准把结论当作已验证知识。</desc>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a979a"/></marker>
+    <marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d6e6a"/></marker>
+    <style>
+      text { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #1d2a2e; }
+      .t { font-size: 13.5px; font-weight: 600; }
+      .s { font-size: 11px; fill: #5d6b6f; }
+      .who { font-size: 10.5px; font-weight: 600; fill: #39406b; }
+      .who-w { font-size: 10.5px; font-weight: 600; fill: #9a5b13; }
+      .lbl { font-size: 12px; letter-spacing: .06em; fill: #5d6b6f; font-weight: 600; }
+      .num { font-size: 12px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .key { font-size: 13px; font-weight: 600; fill: #0d6e6a; }
+      .box { fill: #ffffff; stroke: #8a979a; stroke-width: 1.2; }
+      .hippo { fill: #dcefed; stroke: #0d6e6a; stroke-width: 2; }
+      .warn { fill: #f6ead9; stroke: #9a5b13; stroke-width: 1.2; }
+      .night { fill: #e7e9f3; stroke: #39406b; stroke-width: 1; }
+      .night-t { fill: #39406b; }
+      .ar { fill: none; stroke: #8a979a; stroke-width: 1.4; }
+      .ar-a { fill: none; stroke: #0d6e6a; stroke-width: 1.6; }
+      .c { fill: #39406b; }
+      .cw { fill: #9a5b13; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="380" rx="12" fill="#ffffff"/>
+
+  <rect class="night" x="20" y="20" width="1160" height="160" rx="12"/>
+  <text class="lbl night-t" x="38" y="44">睡眠巩固 · 受控研究</text>
+
+  <!-- 1 -->
+  <rect class="box" x="38" y="60" width="255" height="100" rx="8"/>
+  <circle class="c" cx="62" cy="84" r="11"/><text class="num" x="62" y="88">1</text>
+  <text class="t" x="82" y="89">提出候选课题</text>
+  <text class="who" x="56" y="116">睡眠巩固</text>
+  <text class="s" x="56" y="134">待解问题 · 缺少解释的结果</text>
+  <text class="s" x="56" y="150">整理中发现的知识缺口</text>
+  <path class="ar" d="M293,110 H319" marker-end="url(#h)"/>
+
+  <!-- 2 -->
+  <rect class="warn" x="321" y="60" width="255" height="100" rx="8"/>
+  <circle class="cw" cx="345" cy="84" r="11"/><text class="num" x="345" y="88">2</text>
+  <text class="t" x="365" y="89">人工确认与设限</text>
+  <text class="who-w" x="339" y="116">人</text>
+  <text class="s" x="339" y="134">确认或修订课题</text>
+  <text class="s" x="339" y="150">设定运行期限与费用预算</text>
+  <path class="ar" d="M576,110 H602" marker-end="url(#h)"/>
+
+  <!-- 3 -->
+  <rect class="box" x="604" y="60" width="255" height="100" rx="8"/>
+  <circle class="c" cx="628" cy="84" r="11"/><text class="num" x="628" y="88">3</text>
+  <text class="t" x="648" y="89">边界内探索</text>
+  <text class="who" x="622" y="116">研究会话</text>
+  <text class="s" x="622" y="134">只在获准范围内行动</text>
+  <text class="s" x="622" y="150">拆分研究子任务</text>
+  <path class="ar" d="M859,110 H885" marker-end="url(#h)"/>
+
+  <!-- 4 -->
+  <rect class="box" x="887" y="60" width="275" height="100" rx="8"/>
+  <circle class="c" cx="911" cy="84" r="11"/><text class="num" x="911" y="88">4</text>
+  <text class="t" x="931" y="89">到期交付</text>
+  <text class="who" x="905" y="116">研究会话</text>
+  <text class="s" x="905" y="134">结论 · 证据</text>
+  <text class="s" x="905" y="150">假设 · 未决问题</text>
+
+  <!-- 两条路径 -->
+  <path class="ar" d="M1024,160 V200 H600 V218" marker-end="url(#h)"/>
+  <path class="ar" d="M1024,200 V218" marker-end="url(#h)"/>
+
+  <rect class="hippo" x="330" y="220" width="540" height="76" rx="10"/>
+  <text class="t" x="348" y="244" style="fill:#0d6e6a">路径 A · 标为 <tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">unverified</tspan> 进入海马体</text>
+  <text class="s" x="348" y="266">只作为候选线索，供后续召回时再次核验</text>
+  <text class="s" x="348" y="283">来源核验、用户确认提供直接依据；多次复用无报错记为使用观察</text>
+
+  <rect class="warn" x="890" y="220" width="272" height="76" rx="10"/>
+  <text class="t" x="908" y="244">路径 B · 人工评审队列</text>
+  <text class="s" x="908" y="266">由人直接裁定结论</text>
+  <text class="s" x="908" y="283">是否进入共享记忆</text>
+
+  <!-- 核心纪律 -->
+  <rect x="38" y="318" width="1124" height="42" rx="8" fill="#eef7f6" stroke="#0d6e6a" stroke-width="1"/>
+  <text class="key" x="600" y="344" text-anchor="middle">批准开展研究，不等于批准把研究结论当作已验证的知识</text>
+</svg>

@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1460 990" width="1460" height="990" role="img" aria-labelledby="t d">
+  <title id="t">图 1 Hermit 系统架构</title>
+  <desc id="d">一个请求的完整生命期。人类请求经主动对话或监听进入预检，持续高风险来源转入受限只读沙箱；定时任务和事件不经预检，按预配置授权进入子会话。主会话把请求分派给子会话，各会话保有私有记忆。所有会话共享的大脑包括前额叶任务树、统一召回入口、肌肉记忆、海马体、熟路记忆三类共享记忆，以及记录背景与表达偏好的画像记忆；海马体只存指向外部来源的指针。未命中时由四肢发现能力并探索来源，新发现写回海马体。输出经嘴按画像调整表达后作为首轮答复发出，同时交给复核，复核可发起至多 10 轮跟进。睡眠巩固在隔离会话中整理、受控研究和反省；墓地归档漂移的工作区供尸检。四类工作记录让任意平台和会话可以接续。当前会话用不了的资源经任务队列交给能用的一方；多台设备从权威端单向拉取共享记忆。</desc>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a979a"/></marker>
+    <marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d6e6a"/></marker>
+    <style>
+      text { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #1d2a2e; }
+      .t { font-size: 13.5px; font-weight: 600; }
+      .s { font-size: 11px; fill: #5d6b6f; }
+      .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 600; }
+      .lbl { font-size: 12px; letter-spacing: .06em; fill: #5d6b6f; font-weight: 600; }
+      .lg { font-size: 11.5px; fill: #5d6b6f; }
+      .box { fill: #ffffff; stroke: #8a979a; stroke-width: 1.2; }
+      .brain { fill: #eef7f6; stroke: #0d6e6a; stroke-width: 1.2; }
+      .hippo { fill: #dcefed; stroke: #0d6e6a; stroke-width: 2; }
+      .hippo-t { fill: #0d6e6a; }
+      .warn { fill: #f6ead9; stroke: #9a5b13; stroke-width: 1.2; }
+      .night { fill: #e7e9f3; stroke: #39406b; stroke-width: 1; }
+      .night-t { fill: #39406b; }
+      .plan { stroke-dasharray: 6 4; }
+      .ar { fill: none; stroke: #8a979a; stroke-width: 1.4; }
+      .ar-a { fill: none; stroke: #0d6e6a; stroke-width: 1.6; }
+      .dot { fill: #0d6e6a; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1460" height="990" rx="12" fill="#ffffff"/>
+
+  <!-- 图例 -->
+  <rect class="box" x="20" y="14" width="26" height="14" rx="3"/><text class="lg" x="54" y="26">组件</text>
+  <rect class="hippo" x="104" y="14" width="26" height="14" rx="3"/><text class="lg" x="138" y="26">海马体（记忆核心）</text>
+  <rect class="brain" x="262" y="14" width="26" height="14" rx="3"/><text class="lg" x="296" y="26">共享大脑</text>
+  <rect class="night" x="368" y="14" width="26" height="14" rx="3"/><text class="lg" x="402" y="26">睡眠巩固</text>
+  <rect class="warn" x="474" y="14" width="26" height="14" rx="3"/><text class="lg" x="508" y="26">安全门控</text>
+
+  <g transform="translate(0,40)">
+
+  <!-- ========== 入口 ========== -->
+  <text class="lbl" x="20" y="34">入口</text>
+  <rect class="box" x="20" y="48" width="170" height="40" rx="6"/><text class="t" x="105" y="73" text-anchor="middle">主动对话</text>
+  <rect class="box" x="20" y="98" width="170" height="40" rx="6"/><text class="t" x="105" y="123" text-anchor="middle">监听</text>
+  <text class="s" x="20" y="158">监听：按可调时间窗口</text>
+  <text class="s" x="20" y="174">批量读取，再筛选需要响应的请求</text>
+  <text class="s" x="20" y="190">被指名的消息立即处理</text>
+
+  <rect class="box" x="20" y="380" width="170" height="40" rx="6"/><text class="t" x="105" y="405" text-anchor="middle">定时任务</text>
+  <rect class="box" x="20" y="430" width="170" height="40" rx="6"/><text class="t" x="105" y="455" text-anchor="middle">事件触发</text>
+  <text class="s" x="20" y="490">系统预配置，无人在场</text>
+
+  <path class="ar" d="M190,68 H210 V118 H228" marker-end="url(#h)"/>
+  <path class="ar" d="M190,118 H228" marker-end="url(#h)"/>
+  <path class="ar" d="M190,400 H212 V425 M190,450 H212 V425 H430 V239 H448" marker-end="url(#h)"/>
+  <text class="s" x="232" y="417">不经预检 · 按预配置授权</text>
+
+  <!-- ========== 安全 ========== -->
+  <text class="lbl" x="230" y="34">安全</text>
+  <rect class="warn" x="230" y="48" width="180" height="150" rx="8"/>
+  <text class="t" x="320" y="76" text-anchor="middle">预检</text>
+  <text class="s" x="320" y="100" text-anchor="middle">零权限沙箱 · 无工具</text>
+  <text class="s" x="320" y="120" text-anchor="middle">意图解析 + 风险标记</text>
+  <text class="s" x="320" y="140" text-anchor="middle">拒绝 · 部分可答 · 通过</text>
+  <text class="s" x="320" y="160" text-anchor="middle">部分可答：说明省略内容</text>
+  <text class="s" x="320" y="180" text-anchor="middle">调用与延迟计入成本</text>
+
+  <rect class="warn" x="230" y="240" width="180" height="100" rx="8"/>
+  <text class="t" x="320" y="266" text-anchor="middle">受限只读沙箱</text>
+  <text class="s" x="320" y="288" text-anchor="middle">只读 · 收窄可读范围</text>
+  <text class="s" x="320" y="306" text-anchor="middle">较低能力模型 · 限速</text>
+  <text class="s" x="320" y="324" text-anchor="middle">风险标记可见，随交互更新</text>
+
+  <path class="ar" d="M320,198 V238" marker-end="url(#h)"/>
+  <text class="s" x="328" y="223">持续高风险</text>
+  <path class="ar" d="M410,110 H438" marker-end="url(#h)"/>
+  <path class="ar" d="M410,290 H420 V150 H438" marker-end="url(#h)"/>
+
+  <!-- ========== 分诊 ========== -->
+  <text class="lbl" x="440" y="34">分诊</text>
+  <rect class="box" x="440" y="48" width="160" height="118" rx="8"/>
+  <text class="t" x="520" y="72" text-anchor="middle">主会话</text>
+  <text class="s" x="520" y="94" text-anchor="middle">协调组长，不亲自执行</text>
+  <text class="s" x="520" y="112" text-anchor="middle">按上下文边界</text>
+  <text class="s" x="520" y="128" text-anchor="middle">分派给子会话</text>
+  <text class="s" x="520" y="146" text-anchor="middle">协调跨项目访问</text>
+  <path class="ar" d="M520,166 V180" marker-end="url(#h)"/>
+  <rect class="box" x="450" y="182" width="140" height="34" rx="6"/><text class="t" x="520" y="204" text-anchor="middle">子会话 · 上下文 A</text>
+  <rect class="box" x="450" y="222" width="140" height="34" rx="6"/><text class="t" x="520" y="244" text-anchor="middle">子会话 · 上下文 B</text>
+  <rect class="box" x="450" y="262" width="140" height="34" rx="6"/><text class="t" x="520" y="284" text-anchor="middle">项目级主会话 ↻</text>
+  <text class="s" x="520" y="314" text-anchor="middle">递归：每个项目可有</text>
+  <text class="s" x="520" y="328" text-anchor="middle">自己的主会话</text>
+  <rect class="box" x="440" y="342" width="160" height="70" rx="8"/>
+  <text class="t" x="520" y="364" text-anchor="middle">私有记忆</text>
+  <text class="s" x="520" y="382" text-anchor="middle">本会话的任务树</text>
+  <text class="s" x="520" y="398" text-anchor="middle">工作记录 · 运行日志</text>
+  <text class="s" x="440" y="436">多个会话可以并行，</text>
+  <text class="s" x="440" y="452">各自隔离上下文</text>
+  <path class="ar" d="M590,240 H628" marker-end="url(#h)"/>
+
+  <!-- ========== 共享大脑 ========== -->
+  <rect class="brain" x="630" y="40" width="440" height="438" rx="14"/>
+  <text class="lbl" x="646" y="34">大脑 · 所有会话共享</text>
+
+  <rect class="box" x="650" y="60" width="400" height="112" rx="8"/>
+  <text class="t" x="666" y="86">前额叶 · 任务树</text>
+  <text class="s" x="666" y="108">短期工作记忆 · 每一步只带必要上下文</text>
+  <text class="s" x="666" y="126">执行到某个节点时才展开子任务</text>
+  <text class="s" x="666" y="144">双权重选择下一步，并提示局部偏离</text>
+  <text class="s" x="666" y="162">每个节点关联来源 · 日志 · 错误 · 交接</text>
+  <g>
+    <path class="ar-a" d="M992,82 L966,118 M992,82 L1018,118 M966,118 L950,152 M966,118 L982,152"/>
+    <circle class="dot" cx="992" cy="82" r="7"/><circle class="dot" cx="966" cy="118" r="6"/><circle class="dot" cx="1018" cy="118" r="6"/>
+    <circle class="dot" cx="950" cy="152" r="5"/><circle class="dot" cx="982" cy="152" r="5"/>
+  </g>
+
+  <path class="ar" d="M850,172 V196" marker-end="url(#h)"/>
+  <rect class="box" x="650" y="198" width="400" height="46" rx="8"/>
+  <text class="t" x="666" y="220">统一召回入口</text>
+  <text class="s" x="666" y="236">一次查询，三类记忆一起返回候选 · 维护向量索引</text>
+  <path class="ar" d="M712,244 V268" marker-end="url(#h)"/>
+  <path class="ar-a" d="M860,244 V258" marker-end="url(#ha)"/>
+  <path class="ar" d="M997,244 V268" marker-end="url(#h)"/>
+
+  <rect class="box" x="650" y="270" width="125" height="140" rx="8"/>
+  <text class="t" x="712" y="296" text-anchor="middle">肌肉记忆</text>
+  <text class="s" x="712" y="320" text-anchor="middle">同类问题</text>
+  <text class="s" x="712" y="336" text-anchor="middle">→ 现成任务树</text>
+  <text class="s" x="712" y="356" text-anchor="middle">Skill · 脚本 · 手册</text>
+  <text class="s" x="712" y="376" text-anchor="middle">失效时回退到</text>
+  <text class="s" x="712" y="392" text-anchor="middle">LLM 探索</text>
+
+  <rect class="hippo" x="785" y="260" width="150" height="160" rx="10"/>
+  <text class="t hippo-t" x="860" y="288" text-anchor="middle">海马体</text>
+  <text class="s" x="860" y="312" text-anchor="middle">知识在哪里</text>
+  <text class="s" x="860" y="330" text-anchor="middle">节点 + 边</text>
+  <text class="s" x="860" y="348" text-anchor="middle">只存指针，不存正文</text>
+  <text class="s" x="860" y="366" text-anchor="middle">验证情境：曾在哪个</text>
+  <text class="s" x="860" y="382" text-anchor="middle">问题下得到验证</text>
+  <text class="s" x="860" y="404" text-anchor="middle">失效标记 · 孤岛 · 自愈</text>
+
+  <rect class="box" x="945" y="270" width="105" height="140" rx="8"/>
+  <text class="t" x="997" y="296" text-anchor="middle">熟路记忆</text>
+  <text class="s" x="997" y="320" text-anchor="middle">相似请求</text>
+  <text class="s" x="997" y="338" text-anchor="middle">可重走的</text>
+  <text class="s" x="997" y="354" text-anchor="middle">检索路线</text>
+  <text class="s" x="997" y="374" text-anchor="middle">指针 + 查询语句</text>
+  <text class="s" x="997" y="396" text-anchor="middle">soft · hard · hot</text>
+
+  <rect class="box" x="650" y="430" width="285" height="38" rx="8"/>
+  <text class="t" x="666" y="454">画像记忆</text>
+  <text class="s" x="730" y="454">背景 → 执行会话 · 偏好 → 嘴</text>
+
+  <!-- ========== 四肢与来源 ========== -->
+  <text class="lbl" x="1100" y="34">四肢</text>
+  <path class="ar" d="M1050,100 H1098" marker-end="url(#h)"/>
+  <rect class="box" x="1100" y="60" width="170" height="64" rx="8"/>
+  <text class="t" x="1185" y="84" text-anchor="middle">能力发现</text>
+  <text class="s" x="1185" y="102" text-anchor="middle">工具 + 专属肌肉记忆</text>
+  <text class="s" x="1185" y="117" text-anchor="middle">+ 操作手册 · 允许清单</text>
+  <rect class="box" x="1100" y="134" width="170" height="34" rx="6"/><text class="t" x="1185" y="156" text-anchor="middle">CLI / MCP</text>
+  <rect class="box" x="1100" y="176" width="170" height="34" rx="6"/><text class="t" x="1185" y="198" text-anchor="middle">Skill</text>
+  <rect class="box" x="1100" y="218" width="170" height="34" rx="6"/><text class="t" x="1185" y="240" text-anchor="middle">Agent</text>
+  <path class="ar" d="M1185,252 V298" marker-end="url(#h)"/>
+  <text class="s" x="1192" y="280">未命中 → 探索</text>
+
+  <rect class="box" x="1100" y="300" width="170" height="150" rx="8"/>
+  <text class="t" x="1185" y="324" text-anchor="middle">来源 · 皮层</text>
+  <text class="s" x="1185" y="348" text-anchor="middle">文档 ID</text>
+  <text class="s" x="1185" y="366" text-anchor="middle">代码（提交 + 行号）</text>
+  <text class="s" x="1185" y="384" text-anchor="middle">SQL · 数据库</text>
+  <text class="s" x="1185" y="402" text-anchor="middle">本地文件 · URL</text>
+  <text class="s" x="1185" y="428" text-anchor="middle">知识正文在这里</text>
+  <path class="ar-a" d="M937,405 H1085 V380 H1098" marker-end="url(#ha)" marker-start="url(#ha)"/>
+  <text class="s" x="944" y="440">指针 ⇄ 新发现</text>
+
+  <!-- ========== 输出 ========== -->
+  <text class="lbl" x="1298" y="34">输出</text>
+  <path class="ar" d="M1040,40 V22 H1372 V58" marker-end="url(#h)"/>
+  <rect class="box" x="1298" y="60" width="147" height="80" rx="8"/>
+  <text class="t" x="1372" y="84" text-anchor="middle">嘴</text>
+  <text class="s" x="1372" y="106" text-anchor="middle">按画像调整表达</text>
+  <text class="s" x="1372" y="124" text-anchor="middle">改措辞，不改事实</text>
+  <path class="ar" d="M1372,140 V160" marker-end="url(#h)"/>
+  <rect class="box" x="1298" y="162" width="147" height="38" rx="8"/>
+  <text class="t" x="1372" y="186" text-anchor="middle">首轮答复</text>
+  <path class="ar" d="M1372,200 V236" marker-end="url(#h)"/>
+  <text class="s" x="1380" y="223">并行提交</text>
+  <rect class="box" x="1298" y="238" width="147" height="124" rx="8"/>
+  <text class="t" x="1372" y="262" text-anchor="middle">复核</text>
+  <text class="s" x="1372" y="284" text-anchor="middle">独立会话</text>
+  <text class="s" x="1372" y="300" text-anchor="middle">核对产物，</text>
+  <text class="s" x="1372" y="315" text-anchor="middle">不读推理过程</text>
+  <text class="s" x="1372" y="334" text-anchor="middle">权限 · 反馈池</text>
+  <text class="s" x="1372" y="350" text-anchor="middle">审批监听</text>
+  <path class="ar" d="M1372,362 V380" marker-end="url(#h)"/>
+  <rect class="box" x="1298" y="382" width="147" height="64" rx="8"/>
+  <text class="t" x="1372" y="406" text-anchor="middle">跟进</text>
+  <text class="s" x="1372" y="426" text-anchor="middle">≤ 10 轮 → 人工评审</text>
+  <path class="ar" d="M1372,446 V460 H1073" marker-end="url(#h)"/>
+  <text class="s" x="1194" y="478">跟进重入执行会话</text>
+
+  <!-- ========== 睡眠巩固 ========== -->
+  <rect class="night" x="230" y="590" width="1215" height="160" rx="12"/>
+  <text class="lbl night-t" x="248" y="614">睡眠巩固 · 隔离会话</text>
+  <rect class="box" x="248" y="628" width="340" height="106" rx="8"/>
+  <text class="t" x="264" y="652">整理</text>
+  <text class="s" x="264" y="674">复查失效标记与孤岛</text>
+  <text class="s" x="264" y="692">合并重复内容 · 清理缓存</text>
+  <text class="s" x="264" y="710">新节点入图、更新索引 · 淘汰冷条目</text>
+  <rect class="box" x="606" y="628" width="420" height="106" rx="8"/>
+  <text class="t" x="622" y="652">受控研究</text>
+  <text class="s" x="622" y="674">1  睡眠巩固提出候选课题</text>
+  <text class="s" x="622" y="690">2  人确认或修订课题，设定期限与预算</text>
+  <text class="s" x="622" y="706">3  只在获准范围内探索</text>
+  <text class="s" x="622" y="722">4  提交结论、证据与未决问题，未审结论标 unverified</text>
+  <rect class="box" x="1044" y="628" width="385" height="106" rx="8"/>
+  <text class="t" x="1060" y="652">反省</text>
+  <text class="s" x="1060" y="674">日常：哪些做法有效，哪些要改</text>
+  <text class="s" x="1060" y="692">项目结束：每一步为何做、为何撤回</text>
+  <text class="s" x="1060" y="710">→ Skill、规则，并把知识写回来源文档</text>
+  <path class="ar-a" d="M860,588 V480" marker-end="url(#ha)" marker-start="url(#ha)"/>
+  <text class="s" x="868" y="540">巩固</text>
+  <path class="ar" d="M1185,626 V452" marker-end="url(#h)"/>
+  <text class="s" x="1193" y="560">写回</text>
+
+  <!-- ========== 墓地 ========== -->
+  <rect class="box" x="20" y="590" width="190" height="160" rx="10"/>
+  <text class="t" x="36" y="616">墓地</text>
+  <text class="m" x="36" y="638">.hermit/graveyard</text>
+  <text class="s" x="36" y="662">人发现漂移 → 派生</text>
+  <text class="s" x="36" y="680">干净工作区，归档旧状态</text>
+  <text class="s" x="36" y="698">（连同清理会话自身）</text>
+  <text class="s" x="36" y="722">睡眠巩固尸检 → 修订</text>
+  <text class="s" x="36" y="738">规则、文档与 Skill</text>
+  <path class="ar" d="M210,670 H228" marker-end="url(#h)"/>
+
+  <!-- ========== 四类工作记录 ========== -->
+  <text class="lbl" x="20" y="784">四类工作记录 · 任意平台、任意会话都能从这里接续</text>
+  <rect class="box" x="20" y="796" width="138" height="62" rx="8"/><text class="m" x="89" y="822" text-anchor="middle">AGENTS.md</text><text class="s" x="89" y="842" text-anchor="middle">规则 · 如何行动</text>
+  <rect class="box" x="166" y="796" width="138" height="62" rx="8"/><text class="m" x="235" y="822" text-anchor="middle">dev-log</text><text class="s" x="235" y="842" text-anchor="middle">过去 · 只追加</text>
+  <rect class="box" x="312" y="796" width="138" height="62" rx="8"/><text class="m" x="381" y="822" text-anchor="middle">state.json</text><text class="s" x="381" y="842" text-anchor="middle">现在 · 完成依据</text>
+  <rect class="box" x="458" y="796" width="138" height="62" rx="8"/><text class="m" x="527" y="822" text-anchor="middle">handoff.md</text><text class="s" x="527" y="842" text-anchor="middle">未来 · 下一步</text>
+  <rect class="box" x="604" y="796" width="138" height="62" rx="8"/><text class="m" x="673" y="822" text-anchor="middle">.hermit/</text><text class="s" x="673" y="842" text-anchor="middle">任务树 · 调用 · 错误</text>
+  <text class="s" x="20" y="882">内部状态默认写入项目运行目录，不写入宿主的私有配置目录；</text>
+  <text class="s" x="20" y="898">日志按大小或日期分段归档</text>
+
+  <!-- ========== 双身一脑 ========== -->
+  <rect class="box" x="780" y="776" width="665" height="150" rx="10"/>
+  <text class="t" x="798" y="800">资源队列与多设备</text>
+  <rect class="box" x="798" y="816" width="130" height="44" rx="6"/><text class="t" x="863" y="843" text-anchor="middle">服务端 · 常驻</text>
+  <rect class="box" x="968" y="816" width="110" height="44" rx="6"/><text class="t" x="1023" y="843" text-anchor="middle">任务队列</text>
+  <rect class="box" x="1118" y="816" width="135" height="44" rx="6"/><text class="t" x="1185" y="843" text-anchor="middle">日常设备</text>
+  <path class="ar" d="M928,832 H966" marker-end="url(#h)"/>
+  <path class="ar" d="M1078,832 H1116" marker-end="url(#h)"/>
+  <path class="ar" d="M1116,848 H930" marker-end="url(#h)"/>
+  <text class="s" x="798" y="884">当前会话用不了的资源（本机没有，或同一时间只能一个会话使用）→ 任务入队，由能用的一方处理</text>
+  <text class="s" x="798" y="902">多设备：权威端唯一写入共享层（Skill、指针、节点、边），其他设备定时单向拉取；</text>
+  <text class="s" x="798" y="918">私有层（热度、软刷新日期、运行日志）只留在本地</text>
+
+  </g>
+</svg>

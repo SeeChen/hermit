@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" role="img" aria-labelledby="t d">
+  <title id="t">图 2 在线请求与异步复核生命周期</title>
+  <desc id="d">人类请求先进入预检。预检拒绝时直接返回判定结果；通过或部分可答时，把处理范围和风险标记交给主会话，主会话按上下文边界分派给子会话。子会话召回记忆，取得命中的节点或路线；来源访问失败时，节点与所经的边各记一次失败；出边中没有合适的目标时，再召回一次，仍未找到则由四肢检索，并新建虚线边。子会话经嘴发出首轮答复，向主会话报告结果与状态变化，由主会话更新 state 与 handoff，同时把请求、答复、产物和反馈池交给复核。复核结果分四种：通过则结束；需要授权则发起人工确认；已到第 10 轮仍需改进则移交人工评审；需要补充且未达上限则带着改进项和轮次触发跟进，子会话随后发出补充答复。</desc>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6b6f"/></marker>
+    <marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d6e6a"/></marker>
+    <style>
+      text { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #1d2a2e; }
+      .t { font-size: 13.5px; font-weight: 600; text-anchor: middle; }
+      .s { font-size: 11px; fill: #5d6b6f; }
+      .msg { font-size: 11.5px; fill: #1d2a2e; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .msg-a { font-size: 11.5px; fill: #0d6e6a; text-anchor: middle; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .num { font-size: 10px; font-weight: 600; fill: #ffffff; text-anchor: middle; }
+      .tag { font-size: 11px; font-weight: 600; fill: #5d6b6f; }
+      .cond { font-size: 11px; fill: #5d6b6f; font-style: italic; }
+      .box { fill: #ffffff; stroke: #8a979a; stroke-width: 1.2; }
+      .brain { fill: #eef7f6; stroke: #0d6e6a; stroke-width: 1.2; }
+      .warn { fill: #f6ead9; stroke: #9a5b13; stroke-width: 1.2; }
+      .note { fill: #f5f6f4; stroke: #8a979a; stroke-width: 1; }
+      .life { stroke: #c3cbcd; stroke-width: 1.2; stroke-dasharray: 4 4; }
+      .frame { fill: none; stroke: #8a979a; stroke-width: 1.1; }
+      .frame-w { fill: none; stroke: #9a5b13; stroke-width: 1.1; }
+      .tagbox { fill: #f5f6f4; stroke: #8a979a; stroke-width: 1; }
+      .tagbox-w { fill: #f6ead9; stroke: #9a5b13; stroke-width: 1; }
+      .div { stroke: #8a979a; stroke-width: 1; stroke-dasharray: 5 4; }
+      .ar { fill: none; stroke: #5d6b6f; stroke-width: 1.4; }
+      .ar-r { fill: none; stroke: #5d6b6f; stroke-width: 1.4; stroke-dasharray: 5 4; }
+      .ar-a { fill: none; stroke: #0d6e6a; stroke-width: 1.6; }
+      .ar-ar { fill: none; stroke: #0d6e6a; stroke-width: 1.6; stroke-dasharray: 5 4; }
+      .c { fill: #5d6b6f; }
+      .ca { fill: #0d6e6a; }
+      .lg { font-size: 11.5px; fill: #5d6b6f; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="900" rx="12" fill="#ffffff"/>
+
+  <!-- 参与者 -->
+  <rect class="box" x="30" y="20" width="160" height="46" rx="8"/><text class="t" x="110" y="48">用户 · 对话通道</text>
+  <rect class="warn" x="220" y="20" width="160" height="46" rx="8"/><text class="t" x="300" y="48">预检</text>
+  <rect class="box" x="410" y="20" width="160" height="46" rx="8"/><text class="t" x="490" y="48">主会话</text>
+  <rect class="box" x="600" y="20" width="160" height="46" rx="8"/><text class="t" x="680" y="48">子会话 · 任务树</text>
+  <rect class="brain" x="790" y="20" width="180" height="46" rx="8"/><text class="t" x="880" y="48">统一召回 · 四肢</text>
+  <rect class="box" x="1000" y="20" width="160" height="46" rx="8"/><text class="t" x="1080" y="48">复核</text>
+
+  <line class="life" x1="110" y1="66" x2="110" y2="870"/>
+  <line class="life" x1="300" y1="66" x2="300" y2="870"/>
+  <line class="life" x1="490" y1="66" x2="490" y2="870"/>
+  <line class="life" x1="680" y1="66" x2="680" y2="870"/>
+  <line class="life" x1="880" y1="66" x2="880" y2="870"/>
+  <line class="life" x1="1080" y1="66" x2="1080" y2="870"/>
+
+  <!-- 1 请求 -->
+  <path class="ar" d="M110,104 H298" marker-end="url(#h)"/>
+  <circle class="c" cx="124" cy="92" r="8"/><text class="num" x="124" y="95.5">1</text>
+  <text class="msg" x="205" y="96">人类触发请求</text>
+
+  <!-- 2 预检自检 -->
+  <rect class="note" x="232" y="118" width="136" height="30" rx="5"/>
+  <text class="s" x="300" y="137" text-anchor="middle">意图解析 · 风险检查</text>
+  <circle class="c" cx="232" cy="118" r="8"/><text class="num" x="232" y="121.5">2</text>
+
+  <!-- 分支：拒绝 -->
+  <rect class="frame-w" x="40" y="162" width="350" height="50" rx="4"/>
+  <rect class="tagbox-w" x="40" y="162" width="44" height="18" rx="3"/><text class="tag" x="49" y="175">分支</text>
+  <text class="cond" x="92" y="175">[ 拒绝 ]</text>
+  <path class="ar-r" d="M300,198 H112" marker-end="url(#h)"/>
+  <text class="msg" x="205" y="193">返回判定结果</text>
+
+  <!-- 分支：通过 / 部分可答 -->
+  <rect class="frame" x="40" y="224" width="1140" height="252" rx="4"/>
+  <rect class="tagbox" x="40" y="224" width="44" height="18" rx="3"/><text class="tag" x="49" y="237">分支</text>
+  <text class="cond" x="92" y="237">[ 通过 / 部分可答 ]</text>
+
+  <path class="ar" d="M300,262 H488" marker-end="url(#h)"/>
+  <circle class="c" cx="314" cy="250" r="8"/><text class="num" x="314" y="253.5">3</text>
+  <text class="msg" x="400" y="254">处理范围 + 风险标记</text>
+
+  <path class="ar" d="M490,292 H678" marker-end="url(#h)"/>
+  <circle class="c" cx="504" cy="280" r="8"/><text class="num" x="504" y="283.5">4</text>
+  <text class="msg" x="590" y="284">按上下文边界分派</text>
+
+  <path class="ar-a" d="M680,322 H878" marker-end="url(#ha)"/>
+  <circle class="ca" cx="694" cy="310" r="8"/><text class="num" x="694" y="313.5">5</text>
+  <text class="msg-a" x="780" y="314">召回三类记忆</text>
+
+  <path class="ar-ar" d="M880,350 H682" marker-end="url(#ha)"/>
+  <circle class="ca" cx="866" cy="338" r="8"/><text class="num" x="866" y="341.5">6</text>
+  <text class="msg-a" x="780" y="342">命中的节点或路线</text>
+
+  <!-- 可选：校验失败 -->
+  <rect class="frame" x="590" y="362" width="400" height="48" rx="4"/>
+  <rect class="tagbox" x="590" y="362" width="44" height="18" rx="3"/><text class="tag" x="599" y="375">可选</text>
+  <text class="cond" x="642" y="375">[ 来源指针校验失败 ]</text>
+  <path class="ar-a" d="M680,398 H878" marker-end="url(#ha)"/>
+  <text class="msg-a" x="780" y="393" style="font-size:11px">节点与所经的边各记一次失败</text>
+
+  <!-- 可选：需要补充 -->
+  <rect class="frame" x="590" y="418" width="400" height="48" rx="4"/>
+  <rect class="tagbox" x="590" y="418" width="44" height="18" rx="3"/><text class="tag" x="599" y="431">可选</text>
+  <text class="cond" x="642" y="431">[ 出边中没有合适的目标 ]</text>
+  <path class="ar-a" d="M680,454 H878" marker-end="url(#ha)"/>
+  <text class="msg-a" x="780" y="449" style="font-size:11px">再召回一次 → 四肢检索 · 新建虚线边</text>
+
+  <!-- 7 首轮答复 -->
+  <path class="ar-r" d="M680,508 H112" marker-end="url(#h)"/>
+  <circle class="c" cx="666" cy="496" r="8"/><text class="num" x="666" y="499.5">7</text>
+  <text class="msg" x="395" y="500">首轮答复（经嘴组织输出）</text>
+
+  <!-- 8 报告主会话 -->
+  <path class="ar" d="M680,538 H492" marker-end="url(#h)"/>
+  <circle class="c" cx="666" cy="526" r="8"/><text class="num" x="666" y="529.5">8</text>
+  <text class="msg" x="585" y="530">报告结果与状态变化</text>
+  <rect class="note" x="410" y="552" width="160" height="30" rx="5"/>
+  <text class="s" x="490" y="571" text-anchor="middle">更新 state · handoff</text>
+
+  <g transform="translate(0,70)">
+  <!-- 9 提交复核 -->
+  <path class="ar" d="M680,538 H1078" marker-end="url(#h)"/>
+  <circle class="c" cx="694" cy="526" r="8"/><text class="num" x="694" y="529.5">9</text>
+  <text class="msg" x="880" y="530">并行提交：请求 · 答复 · 产物 · 反馈池</text>
+
+  <!-- 10 复核 -->
+  <rect class="note" x="972" y="552" width="206" height="30" rx="5"/>
+  <text class="s" x="1080" y="571" text-anchor="middle">核对答复、产物、执行反馈与权限</text>
+  <circle class="c" cx="972" cy="552" r="8"/><text class="num" x="972" y="555.5">10</text>
+
+  <!-- 分支：复核结果 -->
+  <rect class="frame" x="40" y="596" width="1140" height="196" rx="4"/>
+  <rect class="tagbox" x="40" y="596" width="44" height="18" rx="3"/><text class="tag" x="49" y="609">分支</text>
+
+  <text class="cond" x="92" y="609">[ 复核通过 ]</text>
+  <rect class="note" x="1000" y="604" width="160" height="26" rx="5"/>
+  <text class="s" x="1080" y="621" text-anchor="middle">结束本次复核</text>
+
+  <line class="div" x1="40" y1="638" x2="1180" y2="638"/>
+  <text class="cond" x="52" y="654">[ 需要授权 ]</text>
+  <path class="ar-r" d="M1080,666 H112" marker-end="url(#h)"/>
+  <text class="msg" x="595" y="661">发起人工确认请求（审批监听器在授权后触发跟进）</text>
+
+  <line class="div" x1="40" y1="678" x2="1180" y2="678"/>
+  <text class="cond" x="52" y="694">[ 已到第 10 轮仍需改进 ]</text>
+  <path class="ar-r" d="M1080,706 H112" marker-end="url(#h)"/>
+  <text class="msg" x="595" y="701">移交人工评审</text>
+
+  <line class="div" x1="40" y1="718" x2="1180" y2="718"/>
+  <text class="cond" x="52" y="734">[ 需要补充且未达上限 ]</text>
+  <path class="ar" d="M1080,746 H682" marker-end="url(#h)"/>
+  <text class="msg" x="880" y="741">跟进：改进项 + 当前轮次</text>
+  <path class="ar-r" d="M680,776 H112" marker-end="url(#h)"/>
+  <text class="msg" x="395" y="771">补充答复（经嘴组织输出）</text>
+
+  <!-- 图例 -->
+  <path class="ar" d="M40,815 H74" marker-end="url(#h)"/><text class="lg" x="82" y="819">请求或调用</text>
+  <path class="ar-r" d="M170,815 H204" marker-end="url(#h)"/><text class="lg" x="212" y="819">返回或答复</text>
+  <path class="ar-a" d="M300,815 H334" marker-end="url(#ha)"/><text class="lg" x="342" y="819">记忆相关</text>
+  </g>
+</svg>

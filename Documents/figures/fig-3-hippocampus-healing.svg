@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-labelledby="t d">
+  <title id="t">图 3 海马体指针图的自愈流程</title>
+  <desc id="d">新请求沿海马体路径从索引入口节点 A 经边 e1 到达来源指针节点 B，再读取外部来源并校验。内容一致且有效时，直接依据最新来源作答；已变更或失效时，给节点 B 和边 e1 加上失效标记。故障由代码按失败次数定位：单次失败时节点与所经的边各记一次；从多条边到达节点 N 都失败，问题大概率在 N；只有少数边失败，问题多半在这些边上。睡眠巩固在下次运行时复查被标记的部分：暂时故障或权限变化，确认可用后清除标记；仅路径迁移，更新指针并清除标记；内容实质改变，切断连接使其成为退役孤岛或重建，并重新核对它曾支持的判断。</desc>
+  <defs>
+    <marker id="h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a979a"/></marker>
+    <marker id="ha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0d6e6a"/></marker>
+    <style>
+      text { font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #1d2a2e; }
+      .t { font-size: 13.5px; font-weight: 600; }
+      .s { font-size: 11px; fill: #5d6b6f; }
+      .lbl { font-size: 12px; letter-spacing: .06em; fill: #5d6b6f; font-weight: 600; }
+      .ml { font-size: 11px; fill: #5d6b6f; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+      .box { fill: #ffffff; stroke: #8a979a; stroke-width: 1.2; }
+      .brain { fill: #eef7f6; stroke: #0d6e6a; stroke-width: 1.2; }
+      .hippo { fill: #dcefed; stroke: #0d6e6a; stroke-width: 2; }
+      .hippo-t { fill: #0d6e6a; }
+      .warn { fill: #f6ead9; stroke: #9a5b13; stroke-width: 1.2; }
+      .night { fill: #e7e9f3; stroke: #39406b; stroke-width: 1; }
+      .night-t { fill: #39406b; }
+      .ar { fill: none; stroke: #8a979a; stroke-width: 1.4; }
+      .ar-a { fill: none; stroke: #0d6e6a; stroke-width: 1.6; }
+      .edge { stroke: #0d6e6a; stroke-width: 2; }
+      .edge-dim { stroke: #9fc9c6; stroke-width: 1.4; }
+      .edge-bad { stroke: #9a5b13; stroke-width: 2.4; stroke-dasharray: 6 4; }
+      .node { fill: #0d6e6a; }
+      .node-dim { fill: #9fc9c6; }
+      .node-bad { fill: #f6ead9; stroke: #9a5b13; stroke-width: 2.4; }
+      .nt { font-size: 13px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="650" rx="12" fill="#ffffff"/>
+
+  <!-- 新请求 -->
+  <rect class="box" x="20" y="112" width="150" height="58" rx="8"/>
+  <text class="t" x="95" y="137" text-anchor="middle">新请求</text>
+  <text class="s" x="95" y="157" text-anchor="middle">命中海马体路径</text>
+  <path class="ar-a" d="M170,141 H198" marker-end="url(#ha)"/>
+
+  <!-- 海马体 -->
+  <rect class="hippo" x="200" y="50" width="330" height="190" rx="12"/>
+  <text class="t hippo-t" x="216" y="74">海马体 · 只存指针</text>
+  <line class="edge-dim" x1="270" y1="141" x2="365" y2="98"/>
+  <line class="edge-dim" x1="365" y1="98" x2="460" y2="141"/>
+  <line class="edge-dim" x1="270" y1="141" x2="365" y2="200"/>
+  <circle class="node-dim" cx="365" cy="98" r="11"/>
+  <circle class="node-dim" cx="365" cy="200" r="11"/>
+  <line class="edge" x1="270" y1="141" x2="460" y2="141"/>
+  <text class="ml" x="365" y="134" text-anchor="middle" style="fill:#0d6e6a;font-weight:600">e1</text>
+  <circle class="node" cx="270" cy="141" r="20"/><text class="nt" x="270" y="146">A</text>
+  <circle class="node" cx="460" cy="141" r="20"/><text class="nt" x="460" y="146">B</text>
+  <text class="s" x="270" y="180" text-anchor="middle">索引入口</text>
+  <text class="s" x="460" y="180" text-anchor="middle">来源指针</text>
+  <text class="s" x="216" y="228">节点：来源位置 · 最后更新时间 · 验证情境</text>
+
+  <!-- 来源 -->
+  <path class="ar-a" d="M480,141 H578" marker-end="url(#ha)"/>
+  <text class="ml" x="530" y="134" text-anchor="middle" style="fill:#0d6e6a">读取正文</text>
+  <rect class="box" x="580" y="104" width="160" height="74" rx="8"/>
+  <text class="t" x="660" y="128" text-anchor="middle">外部来源</text>
+  <text class="s" x="660" y="148" text-anchor="middle">文档 · 代码 · 数据库</text>
+  <text class="s" x="660" y="166" text-anchor="middle">知识正文在这里</text>
+
+  <!-- 校验 -->
+  <path class="ar" d="M740,141 H778" marker-end="url(#h)"/>
+  <path d="M830,103 L868,141 L830,179 L792,141 Z" fill="#ffffff" stroke="#8a979a" stroke-width="1.2"/>
+  <text class="t" x="830" y="146" text-anchor="middle">校验</text>
+
+  <path class="ar" d="M830,103 V68 H918" marker-end="url(#h)"/>
+  <text class="ml" x="838" y="88">内容一致且有效</text>
+  <rect class="box" x="920" y="40" width="260" height="56" rx="8"/>
+  <text class="t" x="1050" y="64" text-anchor="middle">依据最新来源作答</text>
+  <text class="s" x="1050" y="84" text-anchor="middle">读取始终直达来源</text>
+
+  <path class="ar" d="M830,179 V214 H918" marker-end="url(#h)"/>
+  <text class="ml" x="838" y="202">已变更 / 失效</text>
+  <rect class="warn" x="920" y="186" width="260" height="56" rx="8"/>
+  <text class="t" x="1050" y="210" text-anchor="middle">失效标记</text>
+  <text class="s" x="1050" y="230" text-anchor="middle">标记节点 B 与本次经过的边 e1</text>
+
+  <!-- 故障定位 -->
+  <path class="ar" d="M1050,242 V266" marker-end="url(#h)"/>
+  <rect class="box" x="20" y="268" width="1160" height="140" rx="12"/>
+  <text class="lbl" x="38" y="292">故障定位 · 代码按失败次数判断</text>
+  <text class="s" x="38" y="322">执行会话只报告每次访问</text>
+  <text class="s" x="38" y="340">是否成功。单次失败时，</text>
+  <text class="s" x="38" y="358">节点与所经的边各记一次，</text>
+  <text class="s" x="38" y="376">此时无法区分故障所在。</text>
+
+  <line class="edge-bad" x1="452" y1="300" x2="606" y2="338"/>
+  <line class="edge-bad" x1="452" y1="342" x2="604" y2="342"/>
+  <line class="edge-bad" x1="452" y1="384" x2="606" y2="346"/>
+  <circle class="node-dim" cx="440" cy="300" r="11"/>
+  <circle class="node-dim" cx="440" cy="342" r="11"/>
+  <circle class="node-dim" cx="440" cy="384" r="11"/>
+  <circle class="node-bad" cx="622" cy="342" r="18"/><text class="nt" x="622" y="347" style="fill:#9a5b13">N</text>
+  <text class="t" x="660" y="334">多条边都失败</text>
+  <text class="s" x="660" y="354">问题大概率在节点 N</text>
+  <text class="s" x="660" y="370">例如来源已失效</text>
+
+  <line class="edge-bad" x1="852" y1="300" x2="1006" y2="338"/>
+  <line class="edge" x1="852" y1="342" x2="1004" y2="342"/>
+  <line class="edge" x1="852" y1="384" x2="1006" y2="346"/>
+  <circle class="node-dim" cx="840" cy="300" r="11"/>
+  <circle class="node-dim" cx="840" cy="342" r="11"/>
+  <circle class="node-dim" cx="840" cy="384" r="11"/>
+  <circle class="node" cx="1022" cy="342" r="18"/><text class="nt" x="1022" y="347">N</text>
+  <text class="t" x="1056" y="334">少数边失败</text>
+  <text class="s" x="1056" y="354">问题多半在边上</text>
+  <text class="s" x="1056" y="370">例如关系已过时</text>
+  <path class="ar" d="M1050,408 V466" marker-end="url(#h)"/>
+
+  <g transform="translate(0,150)">
+  <!-- 睡眠巩固复查 -->
+  <rect class="night" x="20" y="270" width="1160" height="210" rx="12"/>
+  <text class="lbl night-t" x="38" y="294">睡眠巩固 · 按配置触发的复查</text>
+  <text class="s" x="38" y="324">失效标记把复查范围缩小到</text>
+  <text class="s" x="38" y="342">一次访问涉及的节点和边，</text>
+  <text class="s" x="38" y="360">无需周期性地全量重建知识库。</text>
+
+  <!-- 图示：孤岛 -->
+  <circle class="node-bad" cx="120" cy="420" r="14"/>
+  <circle class="node-bad" cx="175" cy="438" r="10"/>
+  <line class="edge-bad" x1="132" y1="426" x2="166" y2="434"/>
+  <text class="s" x="200" y="428">退役孤岛：</text>
+  <text class="s" x="200" y="446">退出在线召回</text>
+
+  <rect class="box" x="900" y="320" width="270" height="70" rx="8"/>
+  <text class="t" x="1035" y="346" text-anchor="middle">复查被标记的部分</text>
+  <text class="s" x="1035" y="366" text-anchor="middle">区分暂时故障、权限变化、</text>
+  <text class="s" x="1035" y="382" text-anchor="middle">路径迁移与内容改变</text>
+
+  <path class="ar" d="M900,355 H870 V313 H842" marker-end="url(#h)"/>
+  <path class="ar" d="M870,355 V367 H842" marker-end="url(#h)"/>
+  <path class="ar" d="M870,355 V421 H842" marker-end="url(#h)"/>
+
+  <rect class="box" x="400" y="290" width="440" height="46" rx="8"/>
+  <text class="t" x="416" y="310">暂时故障 / 权限变化</text>
+  <text class="s" x="416" y="327">确认可用后清除标记</text>
+
+  <rect class="box" x="400" y="344" width="440" height="46" rx="8"/>
+  <text class="t" x="416" y="364">仅路径迁移</text>
+  <text class="s" x="416" y="381">更新指针位置，清除标记</text>
+
+  <rect class="warn" x="400" y="398" width="440" height="46" rx="8"/>
+  <text class="t" x="416" y="418">内容实质改变</text>
+  <text class="s" x="416" y="435">切断连接，孤岛退役或重建；重新核对它曾支持的判断</text>
+  </g>
+</svg>

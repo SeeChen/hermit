@@ -4,7 +4,7 @@ A NUSEE LABS project.
 
 ## Documentation
 
-- [Hermit 技术架构白皮书 (v0.2)](Documents/WHITEPAPER.md)
+- [Hermit 技术架构白皮书 (v0.3)](Documents/WHITEPAPER.md)
 
 ## License
 
